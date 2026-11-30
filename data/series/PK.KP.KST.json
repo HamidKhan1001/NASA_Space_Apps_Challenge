@@ -16,33 +16,33 @@
   {
    "start": "2026-10-01",
    "end": "2026-10-10",
-   "et_mm": 25.3,
-   "rain_mm": 2.4,
-   "deficit_mm": 22.9,
+   "et_mm": 27.2,
+   "rain_mm": 4.0,
+   "deficit_mm": 23.2,
    "status": "amber",
-   "pct": 56,
+   "pct": 60,
    "normal_mm": 19.3,
    "baseline_years": 25
   },
   {
    "start": "2026-10-11",
    "end": "2026-10-20",
-   "et_mm": 13.9,
-   "rain_mm": 25.8,
-   "deficit_mm": -11.9,
+   "et_mm": 15.1,
+   "rain_mm": 16.6,
+   "deficit_mm": -1.5,
    "status": "green",
-   "pct": 0,
+   "pct": 4,
    "normal_mm": 15.4,
    "baseline_years": 25
   },
   {
    "start": "2026-10-21",
    "end": "2026-10-31",
-   "et_mm": 16.9,
-   "rain_mm": 2.1,
-   "deficit_mm": 14.8,
+   "et_mm": 18.9,
+   "rain_mm": 2.6,
+   "deficit_mm": 16.3,
    "status": "amber",
-   "pct": 44,
+   "pct": 48,
    "normal_mm": 16.4,
    "baseline_years": 25
   },
@@ -60,13 +60,13 @@
   {
    "start": "2026-11-11",
    "end": "2026-11-20",
-   "et_mm": null,
+   "et_mm": 6.6,
    "rain_mm": 53.0,
-   "deficit_mm": null,
-   "status": "nodata",
-   "pct": null,
-   "normal_mm": null,
-   "baseline_years": null
+   "deficit_mm": -46.4,
+   "status": "green",
+   "pct": 4,
+   "normal_mm": 10.3,
+   "baseline_years": 25
   }
  ],
  "hectares": {
@@ -82,5 +82,5 @@
   "rain": "NASA POWER daily bias-corrected precipitation (PRECTOTCORR, MERRA-2)",
   "cropland": "ESA WorldCover 2021 v200, class 40 cropland, 10 m"
  },
- "generated_at": "2026-11-23T11:25:56Z"
+ "generated_at": "2026-11-30T12:31:08Z"
 }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-23T11:25:56Z",
+ "generated_at": "2026-11-30T12:31:08Z",
  "mode": "live",
  "et_method": "fao56_power",
  "status_basis": "irrigated winter cereals",
@@ -100,10 +100,10 @@
   "districts": 31,
   "level3_units": 122,
   "district_status": {
-   "green": 0,
-   "amber": 0,
-   "red": 0,
-   "nodata": 31
+   "green": 8,
+   "amber": 19,
+   "red": 1,
+   "nodata": 3
   },
   "units_without_weather": 0
  },
