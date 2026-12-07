@@ -1,17 +1,13 @@
 {
- "generated_at": "2026-11-30T12:31:08Z",
+ "generated_at": "2026-12-07T12:16:57Z",
  "mode": "live",
  "et_method": "fao56_power",
  "status_basis": "irrigated winter cereals",
  "latest_dekad": {
-  "start": "2026-11-11",
-  "end": "2026-11-20"
+  "start": "2026-11-21",
+  "end": "2026-11-30"
  },
  "dekads": [
-  {
-   "start": "2026-09-21",
-   "end": "2026-09-30"
-  },
   {
    "start": "2026-10-01",
    "end": "2026-10-10"
@@ -31,6 +27,10 @@
   {
    "start": "2026-11-11",
    "end": "2026-11-20"
+  },
+  {
+   "start": "2026-11-21",
+   "end": "2026-11-30"
   }
  ],
  "thresholds": {
@@ -100,9 +100,9 @@
   "districts": 31,
   "level3_units": 122,
   "district_status": {
-   "green": 8,
-   "amber": 19,
-   "red": 1,
+   "green": 0,
+   "amber": 28,
+   "red": 0,
    "nodata": 3
   },
   "units_without_weather": 0

@@ -3,17 +3,6 @@
  "name_en": "Abbottabad",
  "dekads": [
   {
-   "start": "2026-09-21",
-   "end": "2026-09-30",
-   "et_mm": 33.6,
-   "rain_mm": 18.5,
-   "deficit_mm": 15.1,
-   "status": "nodata",
-   "pct": 24,
-   "normal_mm": 34.7,
-   "baseline_years": 25
-  },
-  {
    "start": "2026-10-01",
    "end": "2026-10-10",
    "et_mm": 32.0,
@@ -67,6 +56,17 @@
    "pct": 28,
    "normal_mm": 22.8,
    "baseline_years": 25
+  },
+  {
+   "start": "2026-11-21",
+   "end": "2026-11-30",
+   "et_mm": 20.3,
+   "rain_mm": 0.0,
+   "deficit_mm": 20.3,
+   "status": "nodata",
+   "pct": 56,
+   "normal_mm": 19.7,
+   "baseline_years": 25
   }
  ],
  "hectares": {
@@ -82,5 +82,5 @@
   "rain": "NASA POWER daily bias-corrected precipitation (PRECTOTCORR, MERRA-2)",
   "cropland": "ESA WorldCover 2021 v200, class 40 cropland, 10 m"
  },
- "generated_at": "2026-11-30T12:31:08Z"
+ "generated_at": "2026-12-07T12:16:57Z"
 }

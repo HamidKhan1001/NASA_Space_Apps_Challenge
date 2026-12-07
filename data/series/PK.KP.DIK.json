@@ -3,17 +3,6 @@
  "name_en": "Dera Ismail Khan",
  "dekads": [
   {
-   "start": "2026-09-21",
-   "end": "2026-09-30",
-   "et_mm": 51.7,
-   "rain_mm": 37.8,
-   "deficit_mm": 13.9,
-   "status": "amber",
-   "pct": 8,
-   "normal_mm": 51.8,
-   "baseline_years": 25
-  },
-  {
    "start": "2026-10-01",
    "end": "2026-10-10",
    "et_mm": 47.4,
@@ -67,6 +56,17 @@
    "pct": 28,
    "normal_mm": 34.3,
    "baseline_years": 25
+  },
+  {
+   "start": "2026-11-21",
+   "end": "2026-11-30",
+   "et_mm": 26.1,
+   "rain_mm": 0.0,
+   "deficit_mm": 26.1,
+   "status": "amber",
+   "pct": 18,
+   "normal_mm": 32.1,
+   "baseline_years": 25
   }
  ],
  "hectares": {
@@ -82,5 +82,5 @@
   "rain": "NASA POWER daily bias-corrected precipitation (PRECTOTCORR, MERRA-2)",
   "cropland": "ESA WorldCover 2021 v200, class 40 cropland, 10 m"
  },
- "generated_at": "2026-11-30T12:31:08Z"
+ "generated_at": "2026-12-07T12:16:57Z"
 }
