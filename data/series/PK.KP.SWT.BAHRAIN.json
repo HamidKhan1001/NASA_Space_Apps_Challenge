@@ -4,17 +4,6 @@
  "district_id": "PK.KP.SWT",
  "dekads": [
   {
-   "start": "2026-10-01",
-   "end": "2026-10-10",
-   "et_mm": 24.0,
-   "rain_mm": 3.6,
-   "deficit_mm": 20.4,
-   "status": "amber",
-   "pct": 68,
-   "normal_mm": 14.5,
-   "baseline_years": 25
-  },
-  {
    "start": "2026-10-11",
    "end": "2026-10-20",
    "et_mm": 13.0,
@@ -61,12 +50,23 @@
   {
    "start": "2026-11-21",
    "end": "2026-11-30",
-   "et_mm": 8.0,
+   "et_mm": 8.9,
    "rain_mm": 0.0,
-   "deficit_mm": 8.0,
+   "deficit_mm": 8.9,
    "status": "amber",
-   "pct": 52,
+   "pct": 60,
    "normal_mm": 7.5,
+   "baseline_years": 25
+  },
+  {
+   "start": "2026-12-01",
+   "end": "2026-12-10",
+   "et_mm": 4.7,
+   "rain_mm": 108.1,
+   "deficit_mm": -103.4,
+   "status": "green",
+   "pct": 0,
+   "normal_mm": 5.1,
    "baseline_years": 25
   }
  ],
@@ -83,5 +83,5 @@
   "rain": "NASA POWER daily bias-corrected precipitation (PRECTOTCORR, MERRA-2)",
   "cropland": "ESA WorldCover 2021 v200, class 40 cropland, 10 m"
  },
- "generated_at": "2026-12-07T12:16:57Z"
+ "generated_at": "2026-12-14T18:05:29Z"
 }
