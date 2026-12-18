@@ -14,5 +14,5 @@
     "test": "npm run lint && npm run test:unit && npm run test:data && npm run test:e2e"
   },
   "dependencies": { "@google/genai": "3.11.1" },
-  "devDependencies": { "@playwright/test": "1.57.0" }
+  "devDependencies": { "@playwright/test": "1.66.0" }
 }
