@@ -12,6 +12,7 @@ The first public map of **what grows where in Khyber Pakhtunkhwa, which land is 
 3. **Union council:** hectares, the deficit in millimetres, a six-dekad chart of crop water use against rainfall, CSV and GeoJSON download, sources and dates.
 4. **Guide:** a built-in tutorial at `/guide.html` in all three languages that explains the colours, the five steps, the vocabulary and the limits.
 5. **Methods and validation:** what each dataset is, how the traffic light is computed, and our cropped-area numbers against the 2024 Agricultural Census, including where they disagree.
+6. **KP AI (Vercel only):** an “Ask KP AI” drawer explains the same Atlas data in English, Urdu or Pashto, using the selected district or tehsil as context. It is assistant-only: no forecasting, yield prediction or farm-level claims. On GitHub Pages it shows an explicit unavailable state.
 
 Deficit = water demand − rainfall (NASA POWER), per ten days. Green ≤ 0 mm, amber ≤ 30 mm, red > 30 mm. The reasoning is in [docs/thresholds.md](docs/thresholds.md).
 
@@ -31,11 +32,14 @@ It says "this union council, as a whole, lost more water than it received in the
 ## Repository layout
 ```
 site/       static website: index.html, methods.html, strings.json, css/, js/   (Person 2)
+            js/services/ai-service.js and js/components/ai-assistant.js use the AI endpoint
 data/       the data contract: meta.json, districts.geojson, ucs/, series/, validation.csv   (pipeline + Action)
+api/ai/     Vercel Node function for KP AI: chat.js, grounding.js, gemini.js, contract.json
 pipeline/   Python + Earth Engine scripts that produce /data   (Persons 1 and 3)
-docs/       methods, thresholds, sources, data contract   (Person 4)
+docs/       methods, thresholds, sources, data contract, AI assistant   (Person 4)
 pitch/      storyboard, checklist, Q&A   (Person 5)
 .github/    weekly data update, contract validation, Pages deploy
+vercel.json Vercel build/output settings and AI function file inclusion (repository root)
 ```
 
 ## Run it locally
@@ -49,15 +53,20 @@ python3 pipeline/validate_data.py
 ```
 Without Earth Engine credentials and `pipeline/worldcereal_stats.csv`, evapotranspiration and hectares are clearly flagged placeholders and the site shows a **DEMO DATA** badge. Rainfall and boundaries are real from the first run. See [pipeline/README.md](pipeline/README.md).
 
+For local KP AI work, copy `.env.example` to `.env.local`, add a server-side key, and run `vercel dev` with the project Root Directory at the repository root. The mocked tests need no key. Do not commit `.env.local` or a real value.
+
 ## Deploy
 
-There is no server and no database. The pipeline writes static files, the site reads them, and a scheduled job keeps them current. Nothing can crash during a demo, and hosting costs nothing.
+The Atlas is static and has no database. The pipeline commits data, the build assembles `_site`, and a scheduled job keeps the data current.
 
 ```
 NASA POWER + ESA data  ->  weekly job  ->  /data/*.json  ->  static site
+                                                        ->  Vercel AI function (grounding only)
 ```
 
-**The site** goes to GitHub Pages. Settings, then Pages, source GitHub Actions. `deploy-pages.yml` runs `./scripts/build-site.sh` and publishes on every push to `main`. Any other static host works the same way: build with that script, serve `_site`.
+**GitHub Pages** remains the static host. Settings, then Pages, source GitHub Actions. `deploy-pages.yml` runs `./scripts/build-site.sh` and publishes on every push to `main`. Any other static host works the same way: build with that script, serve `_site`. GitHub Pages has no Node runtime, so KP AI is unavailable there and the drawer says so; the map, charts, language switcher and downloads work normally.
+
+**Vercel** deploys the same repository from its root. `vercel.json` sets the Framework Preset to Other, runs `npm run build`, serves `_site`, and includes the committed `data/` files needed by `api/ai/chat.js`. The Vercel Root Directory must stay at the repository root; that is a dashboard setting and was not changed here. Set `GEMINI_API_KEY` as a runtime Secret (plus optional `GEMINI_MODEL`, `AI_ALLOWED_ORIGINS`, `AI_RATE_LIMIT` and `AI_RATE_WINDOW_MS`) and redeploy. Configuration steps, security boundaries and limitations are in [docs/ai-assistant.md](docs/ai-assistant.md). No real key was set and no deployment was made during Phase 3.
 
 **The data** is what a backend would otherwise do. `update-data.yml` re-runs the pipeline every Monday at 03:00 UTC, or on demand from the Actions tab, and commits `data: dekad YYYY-MM-DD`. That commit triggers a fresh deploy, so the map updates itself.
 
@@ -67,7 +76,7 @@ To switch it on: Actions tab, enable workflows, select **Update data (weekly)**,
 ESA WorldCereal 2021 (CC BY 4.0) · FAO WaPOR v3 (CC BY 4.0) · NASA POWER (public domain) · geoBoundaries (public domain / CC BY). Details and known weaknesses in [docs/sources.md](docs/sources.md). Code is MIT; data files carry attribution to ESA, FAO and NASA.
 
 ## Honesty rules
-No screen says farm, forecast, predict, warning, drought or shortage. Every panel shows its sources and generation time. Placeholder values are labelled as such. A bad validation result is shown, not hidden.
+No screen says farm, forecast, predict, warning, drought or shortage. Every panel shows its sources and generation time. Placeholder values are labelled as such. A bad validation result is shown, not hidden. KP AI follows the same rules: it explains administrative-area data only, never invents missing values, and does not claim live model success until an authorised real request succeeds.
 
 ## Contributing
 Five first issues are listed in [CONTRIBUTING.md](CONTRIBUTING.md). Start with the data contract in [docs/data-contract.md](docs/data-contract.md).

@@ -1,0 +1,149 @@
+/* KP AI assistant. Additive layer: it reuses the Atlas tokens and never
+   replaces the map, details panel, legend or navigation. */
+
+/* ---------------------------------------------------------------- launcher */
+.ai-launch {
+  display: inline-flex; align-items: center; gap: 7px; flex: none;
+  height: 36px; padding: 0 11px; cursor: pointer;
+  border-radius: var(--r-md); border: 1px solid var(--nasa-red);
+  background: var(--nasa-red); color: #fff;
+  font-size: var(--label); font-weight: 700; letter-spacing: .04em; white-space: nowrap;
+}
+.ai-launch:hover { background: #d92f17; }
+.ai-launch .ai-mark { width: 20px; height: 20px; font-size: 9px; background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.6); }
+html[dir="rtl"] .ai-launch { letter-spacing: 0; }
+
+.ai-mark {
+  display: inline-grid; place-items: center; flex: none;
+  width: 28px; height: 28px; border: 1px solid currentColor; border-radius: 50%;
+  font-size: 11px; font-weight: 800; letter-spacing: .04em; line-height: 1;
+}
+
+/* ------------------------------------------------------------------ drawer */
+.ai-panel {
+  position: absolute; inset-block: 0; inset-inline-end: 0; z-index: 950;
+  display: flex; flex-direction: column; width: min(430px, 100%); min-width: 0;
+  background: var(--surface); border-inline-start: 2px solid var(--nasa-red);
+  box-shadow: var(--shadow-2); overflow: hidden;
+}
+.ai-panel[hidden] { display: none !important; }
+
+.ai-head {
+  flex: none; display: flex; align-items: center; gap: 10px;
+  min-height: 58px; padding: 9px 12px;
+  background: var(--chrome); color: var(--on-chrome);
+  border-bottom: 2px solid var(--nasa-red);
+}
+.ai-head .ai-mark { color: var(--on-chrome); }
+.ai-heading { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.ai-heading b { font-size: 15px; line-height: 1.2; }
+.ai-heading span { font-size: var(--label); color: var(--on-chrome-2); line-height: 1.4; }
+.ai-close {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+  border: 1px solid var(--on-chrome-line); border-radius: var(--r-md);
+  background: var(--on-chrome-fill); color: var(--on-chrome);
+  font-size: 24px; line-height: 1; cursor: pointer;
+}
+.ai-close:hover { background: var(--on-chrome-fill-2); }
+
+.ai-context {
+  flex: none; padding: 7px 13px; background: var(--surface-2);
+  border-bottom: 1px solid var(--line); color: var(--muted);
+  font-size: var(--label); font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+html[dir="rtl"] .ai-context { letter-spacing: 0; }
+
+.ai-thread {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px 13px; background: var(--paper);
+}
+.ai-intro {
+  padding: 13px; background: var(--surface); border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--nasa-blue); border-radius: var(--r-md);
+}
+.ai-intro-text { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.ai-eyebrow {
+  margin: 13px 0 7px; font-size: var(--label); font-weight: 700;
+  letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+}
+html[dir="rtl"] .ai-eyebrow { letter-spacing: 0; }
+.ai-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ai-suggestion {
+  text-transform: none; letter-spacing: 0; font-size: 12px; line-height: 1.35;
+  white-space: normal; text-align: start; max-width: 100%;
+}
+
+.ai-bubble {
+  max-width: 90%; padding: 9px 11px; border-radius: var(--r-md);
+  border: 1px solid var(--line); background: var(--surface);
+}
+.ai-bubble.user {
+  align-self: flex-end; background: var(--nasa-blue-900);
+  border-color: var(--nasa-blue-900); color: #fff;
+}
+.ai-bubble.assistant { align-self: flex-start; }
+.ai-bubble.error { border-inline-start: 3px solid var(--nasa-red); }
+.ai-role {
+  margin-bottom: 4px; font-size: var(--label); font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+}
+html[dir="rtl"] .ai-role { letter-spacing: 0; }
+.ai-bubble.user .ai-role { color: rgba(255,255,255,.72); }
+.ai-bubble-text {
+  font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.ai-bubble.pending .ai-bubble-text { color: var(--muted); }
+.ai-bubble.pending .ai-bubble-text::after { content: "\2026"; animation: ai-pulse 1s steps(2, end) infinite; }
+@keyframes ai-pulse { 50% { opacity: .25; } }
+
+.ai-grounding {
+  margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--line);
+  color: var(--muted); font-size: 11px; line-height: 1.45;
+}
+.ai-retry { margin-top: 8px; min-height: 44px; padding: 8px 12px; }
+.ai-inline-error {
+  align-self: center; padding: 6px 10px; border-radius: var(--r-sm);
+  background: #fff2ef; border: 1px solid #f4c4bb; color: var(--red); font-size: 12px;
+}
+
+.ai-compose {
+  flex: none; padding: 10px 12px 8px; background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.ai-compose textarea {
+  display: block; width: 100%; min-height: 70px; max-height: 150px; resize: vertical;
+  padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--surface-2); color: var(--ink); font-size: 13.5px; line-height: 1.45;
+}
+.ai-compose textarea:focus { border-color: var(--nasa-blue); }
+.ai-actions { display: flex; gap: 8px; margin-top: 8px; }
+.ai-action { flex: 1; min-height: 44px; justify-content: center; }
+.ai-action:disabled { opacity: .55; cursor: wait; }
+.ai-disclaimer {
+  flex: none; margin: 0; padding: 7px 12px 10px;
+  background: var(--surface); border-top: 1px solid var(--line-2);
+  color: var(--muted); font-size: 11px; line-height: 1.4;
+}
+
+/* --------------------------------------------------------------- responsive */
+@media (min-width: 521px) and (max-width: 900px) {
+  .top { flex-wrap: wrap; height: auto; min-height: var(--header-h); padding-block: 6px; }
+  .toolbar { margin-inline-start: auto; }
+}
+
+@media (max-width: 820px) {
+  .ai-panel { inset: 0; width: auto; border-inline-start: 0; }
+  .ai-head { min-height: 54px; }
+}
+
+@media (max-width: 520px) {
+  .ai-launch { grid-column: 1 / -1; justify-content: center; width: 100%; }
+  .ai-bubble { max-width: 94%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-bubble.pending .ai-bubble-text::after { animation: none; }
+}

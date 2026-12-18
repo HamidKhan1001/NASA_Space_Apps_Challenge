@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/ai.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
@@ -57,6 +58,9 @@
           <option value="ps">پښتو</option>
         </select>
       </label>
+      <button class="ai-launch" id="aiToggle" type="button" aria-controls="aiPanel" aria-expanded="false">
+        <span class="ai-mark" aria-hidden="true">AI</span><span class="ai-launch-text">Ask KP AI</span>
+      </button>
     </div>
   </header>
 
@@ -72,6 +76,26 @@
     <div class="legend" id="legend" aria-live="polite"></div>
     <div class="loading" id="loading"><span class="spinner"></span><span data-i18n="loading">Loading…</span></div>
     <aside class="panel" id="panel" aria-live="polite"></aside>
+    <aside class="ai-panel" id="aiPanel" role="dialog" aria-modal="true" aria-label="KP AI assistant" hidden>
+      <header class="ai-head">
+        <span class="ai-mark" aria-hidden="true">AI</span>
+        <div class="ai-heading">
+          <b data-i18n="ai_title">KP AI</b>
+          <span data-i18n="ai_subtitle">Agricultural intelligence assistant</span>
+        </div>
+        <button class="ai-close" id="aiClose" type="button" aria-label="Close KP AI" title="Close KP AI">×</button>
+      </header>
+      <div class="ai-context" id="aiContext" aria-live="polite"></div>
+      <div class="ai-thread" id="aiThread" role="log" aria-live="polite" aria-relevant="additions text" aria-busy="false"></div>
+      <form class="ai-compose" id="aiForm" novalidate>
+        <textarea id="aiInput" rows="2" maxlength="1000" placeholder="Ask KP AI about the Atlas data…" aria-label="Ask KP AI about the Atlas data"></textarea>
+        <div class="ai-actions">
+          <button class="btn ghost ai-action" id="aiReset" type="button" data-i18n="ai_reset">New conversation</button>
+          <button class="btn ai-action" id="aiSend" type="submit" data-i18n="ai_send">Send</button>
+        </div>
+      </form>
+      <p class="ai-disclaimer" data-i18n="ai_disclaimer">Answers use administrative-area data only. They are not farm-level measurements or forecasts.</p>
+    </aside>
     <button class="map-toggle" id="mapToggle" type="button">
       <svg class="icon icon-sm" aria-hidden="true"><use href="#i-map"/></svg><span id="mapToggleLabel">Map</span>
     </button>
@@ -100,12 +124,14 @@
   <script src="js/services/i18n.js"></script>
   <script src="js/services/errors.js"></script>
   <script src="js/services/http.js"></script>
+  <script src="js/services/ai-service.js"></script>
   <script src="js/services/schema.js"></script>
   <script src="js/services/data-service.js"></script>
   <script src="js/services/csv.js"></script>
   <script src="js/services/motion.js"></script>
   <script src="js/components/states.js"></script>
   <script src="js/components/legend.js"></script>
+  <script src="js/components/ai-assistant.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

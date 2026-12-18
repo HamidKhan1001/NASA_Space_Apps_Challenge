@@ -935,6 +935,7 @@
       data.getText(cfg.stringsUrl)
     ]).then(function (res) {
       meta = res[0]; data.setMeta(meta); i18n.setStrings(res[1]);
+      if (window.Atlas.aiAssistant) window.Atlas.aiAssistant.refresh();
       state.dekadIndex = meta.dekads.length - 1;
       qs('demoBadge').hidden = meta.mode === 'live';
       return data.getJSON('districts.geojson');

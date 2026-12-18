@@ -9,10 +9,10 @@
 | Document role | Permanent source of truth for identity, architecture, rules, roadmap, data contract, and progress |
 | Frontend owner | The user of this repository (frontend/UI lead) |
 | Roadmap | Five phases (Foundation, Core Atlas, Data Visualization, Methods/i18n, Final Integration) |
-| Last repository inspection | 2026-11-15 |
-| Last updated | 2026-11-15 |
+| Last repository inspection | 2026-12-18 |
+| Last updated | 2026-12-18 |
 | Current overall progress | **~45%** (assessment) — upstream base provides the shell, map, charts, and real data; Phase 2 layer architecture refactored and verified |
-| Current status | Phase 2 in progress on the `upstream/main` base (real data, contract `mode:"live"`; water demand is reference ET0 and the mask is cropland, not WaPOR/WorldCereal, see change log 2026-11-15 (b)). Layer catalog/service refactor and province-level layer control built and verified via headless render. |
+| Current status | Five-phase Atlas work: Phase 2 in progress on the `upstream/main` base (real data, contract `mode:"live"`; water demand is reference ET0 and the mask is cropland, not WaPOR/WorldCereal, see change log 2026-11-15 (b)). Layer catalog/service refactor and province-level layer control built and verified via headless render. Separate approved KP AI workstream: Phase 1 backend, Phase 2 native “Ask KP AI” frontend and Phase 3 Vercel configuration/docs completed with mocked-endpoint verification; no deploy, dashboard change, real key or live Gemini call was made. |
 
 > **Read this file before starting any project task.**
 > This document overrides assumptions from previous sessions, prompts, branches, pull requests, chat history, and the legacy prototype. If a request conflicts with this file, stop and explain the conflict before changing architecture, scope, technology, or data claims.
@@ -287,6 +287,8 @@ The working base is `upstream/main` (`786f9a1`), which already ships a working A
 | Atlas phase implementation | Phase 1 + Phase 2 substantially present; Phase 3/4 partially present (upstream) |
 
 The legacy prototype was removed on 2026-11-14. It is recorded in section 13 and earns no phase credit.
+
+**Approved additive architecture (2026-12-18).** A separate KP AI workstream adds a repo-root Vercel serverless endpoint at `api/ai/chat.js`. It does not replace the static vanilla-JS frontend, introduce a frontend framework, or make GitHub Pages run Node. The original `scripts/build-site.sh` remains authoritative for Unix/CI; `scripts/build-site.mjs` and `scripts/run-python.mjs` make local npm/Playwright runs work on Windows. Phase 3 added root `vercel.json` (Framework Other, Build Command `npm run build`, Output Directory `_site`, and an `includeFiles` glob that bundles committed `data/` into the function). Node 22 is selected by `engines.node`, not a Vercel dashboard change. Full status is in section 7.
 
 ### Planned target stack
 
@@ -766,6 +768,24 @@ The upstream base ships a working Atlas (map, boundaries, selection, charts, CSV
 
 Phase 2 responsive/keyboard/browser-console verification; Phase 3 review against the live contract; Phase 4 methodology/validation and translation review; Phase 5 QA and deployment verification.
 
+### KP AI workstream tracker (approved separately, 2026-12-18)
+
+This workstream was explicitly approved in conversation and does not replace or advance the five-phase tracker above. It is an additive Vercel serverless feature for the existing vanilla-JS Atlas.
+
+| Field | Value |
+|---|---|
+| Status | Phase 1 backend, Phase 2 native frontend and Phase 3 Vercel configuration/docs completed with mocked verification; no deploy, dashboard change, real key or live Gemini call |
+| Scope | AI Agricultural Assistant only; no crop prediction, forecasting, report generation, voice, or unrelated AI products |
+| Architecture | Repo-root `api/ai/chat.js` Vercel serverless function; static site remains framework-free; GitHub Pages shows an explicit AI-unavailable state because the function is absent there |
+| Endpoint | `POST /api/ai/chat`, canonical contract at `api/ai/contract.json`; frontend uses the same-origin endpoint in `Atlas.config.aiEndpoint` and sends no second contract |
+| Secrets | `GEMINI_API_KEY` server-only; no secrets in frontend, responses, logs, or git; `.env.example` contains placeholders only |
+| Model | `@google/genai` pinned to `3.11.1`; default `gemini-3.8-flash`, overridable with `GEMINI_MODEL`; official `interactions.create()` used with `store: false` |
+| Grounding | `api/ai/grounding.js` reads only committed `data/` files and supplies area name/ID, values, units, period, source, generation date, resolution, limitations, and missing-data status |
+| Security | JSON/message/language/area/history validation, bounded history (8), payload cap (16 KB), per-instance per-client fixed-window rate limit with `Retry-After`, explicit CORS allowlist, generic errors without provider text; browser replies render only with `textContent` |
+| Verification | `npm run test:unit` 69/69 pass (includes new Vercel config/`includeFiles` coverage); `npm run test:data` 3 JS + 2 Python pass; `npm run test:e2e` 34/34 pass on desktop and phone with mocked POST responses, covering loading, empty input, API errors, retry, reset, contract shape, district/tehsil context, XSS-safe rendering, en/ur/ps language and RTL, and responsive layout; `npm run build` pass. Generated `_site` inspected: 238 files, about 2.1 MB, with AI CSS/JS, `data/` and `docs/ai-assistant.md` present; no key or `apiKey` marker in built HTML/JS/CSS. `npm run lint` still fails only on pre-existing `site/globe.html` CSP/SRI issues; `npm test` therefore stops at lint. No live Gemini call was made: no key is configured. Tests ran on Node v24.15.0 with an `engines.node` warning; Node 22.x is pinned in configuration but not locally executed. |
+| Relevant files | `api/ai/*`, `vercel.json`, `README.md`, `SECURITY.md`, `docs/architecture.md`, `docs/ai-assistant.md`, `site/index.html`, `site/js/app.js`, `site/js/config.js`, `site/js/services/ai-service.js`, `site/js/components/ai-assistant.js`, `site/css/ai.css`, `site/strings.json`, `tests/unit/ai-*.test.js` (including `ai-vercel-config.test.js`), `tests/e2e/ai-assistant.spec.js`, `.env.example`, `package.json`, `package-lock.json`, `playwright.config.js`, `scripts/build-site.mjs`, `scripts/run-python.mjs`; `AGENTS.md` |
+| Next action | Stop after Phase 3 as approved. Owner must add `GEMINI_API_KEY` in Vercel and deploy manually before live verification; D-14 stays open until a real authorised request succeeds. No commit, push, deployment, dashboard change or live Gemini call was made in Phase 3. |
+
 ---
 
 ## 8. Real Data & Integration Contract
@@ -962,6 +982,9 @@ When completing meaningful work:
 | D-10 | Urdu and Pashto translation review | Phase 4 | Risk of poor or inconsistent translations | Translation reviewer | Open |
 | D-11 | GitHub Pages/hosting confirmation | Phase 5 | Deployment path unverified | Team/deployment owner | Open |
 | D-12 | Licensing and usage restrictions for selected datasets | Phase 2–4 | Possible legal or attribution problems | Data lead | Open |
+| D-13 | Approval for KP AI Phase 2 frontend | AI Phase 2 | No “Ask KP AI” UI could be integrated | User | Resolved — approved and implemented 2026-12-18 |
+| D-14 | `GEMINI_API_KEY` and Vercel environment configuration | AI Phase 3 | `vercel.json` and docs are ready, but no live Gemini request or success claim is possible until the owner sets the key and deploys | User/deployment owner | Open |
+| D-15 | Pre-existing `site/globe.html` CSP/SRI lint failures | Any full `npm test` | `npm test` stops at lint before later checks | Frontend owner | Open (pre-existing, outside the AI workstream scope) |
 
 Update a row to `Resolved` only when the real artifact has been received and inspected.
 
@@ -1016,6 +1039,9 @@ The legacy files have been removed, so Phase 1 implementation may proceed. Do no
 | 2026-11-28 | Engineering hardening: `site/js/services/http.js` (rate budget, retry/backoff, Retry-After, timeout, dedupe, path/id validation), `schema.js`, `errors.js`, `sanitize.js`; CSP meta + SRI on all pages and `site/_headers`; XSS fixes in error panels, guide and validation table; `scripts/static-server.mjs` (headers, per-IP rate limit); tests (node:test unit/data, Playwright e2e desktop+phone); CI, security, PR-checker workflows, Dependabot, SECURITY.md, `docs/architecture.md`. **Decision:** root `package.json` added for dev-only test tooling (Playwright); the site still has no build step or runtime dependency. | Claude Code, on behalf of the frontend owner |
 
 | 2026-11-15 | (c) NASA aesthetic pass, applied through the existing tokens rather than a new design system. Added chrome tokens (`--chrome`, `--chrome-2`, `--on-chrome*`) and moved the header and footer to NASA deep navy with a 2 px NASA-red keyline, a faint engineering grid, a circular brand mark, an instrument-style nav and on-dark controls; content surfaces stay white for legibility. Section headings now carry a red tick, measured values use tabular figures with uppercase tracked labels, the deficit headline was enlarged, and the status card carries its class so it can show a status-coloured edge. Verified: desktop and guide renders, Urdu RTL render, the 3D globe sharing the chrome, and a same-origin DOM probe showing no horizontal overflow at 360, 390, 430, 520 or 768 px. Keyboard navigation and Pashto RTL remain unverified. | Claude Code, on behalf of the frontend owner |
+| 2026-12-18 | Approved KP AI workstream Phase 1 only: added repo-root Vercel serverless `POST /api/ai/chat` with `api/ai/contract.json`, validation, grounding, rate limiting, Gemini adapter using `@google/genai` `3.11.1`/`interactions.create()`, and mocked unit tests. Added `.env.example`, Node 22 runtime intent, cross-platform `scripts/build-site.mjs` plus `scripts/run-python.mjs`, and updated `playwright.config.js` to use `npm run build`; kept `scripts/build-site.sh`. No frontend, docs, deployment, commit, push, or live Gemini call. Verified: unit 61/61, data 3 JS + 2 Python, e2e 22/22, build pass; lint still fails on pre-existing `globe.html` CSP/SRI issues so `npm test` stops at lint. Recorded separate AI tracker and blockers D-13–D-15. | OpenCode, on behalf of the frontend owner |
+| 2026-12-18 | Approved KP AI Phase 2: added native “Ask KP AI” launcher and accessible drawer to the existing static Atlas; new `site/js/services/ai-service.js` consumes only `POST /api/ai/chat` and new `site/js/components/ai-assistant.js` renders replies with `textContent`. Added `site/css/ai.css`, dynamic en/ur/ps strings, actual district/tehsil context from `Atlas.state`, loading/empty/error/retry/reset states, safe static-host unavailability message, and mocked unit + Playwright coverage. No backend contract change, framework, build system, commit, push, deployment, production setting change, or live Gemini call. Verified: unit 67/67, data 3 JS + 2 Python, e2e 34/34 desktop and phone, build pass; lint still fails on pre-existing `globe.html` CSP/SRI issues so `npm test` stops at lint. Build-regenerated `site/js/data-snapshot.js` was restored. Updated the AI tracker and resolved D-13; Phase 3 still awaits separate approval. | OpenCode, on behalf of the frontend owner |
+| 2026-12-18 | Approved KP AI Phase 3: added root `vercel.json` with Framework Other, `npm run build`, `_site` output and an `includeFiles` glob covering the AI helpers and every committed file read by grounding. Added `tests/unit/ai-vercel-config.test.js`; documented the endpoint, runtime variables, Node 22 selection, Vercel deployment steps, GitHub Pages limitation and security boundaries in `docs/ai-assistant.md`, `README.md`, `docs/architecture.md` and `SECURITY.md`. No deploy, Vercel dashboard change, real key, commit, push, data-pipeline change or live Gemini call. Verified: unit 69/69, data 3 JS + 2 Python, e2e 34/34 desktop and phone, build pass; generated `_site` inspected (238 files, about 2.1 MB) with AI assets, `data/` and docs present and no key marker in built HTML/JS/CSS. `npm run lint` still fails only on pre-existing `site/globe.html` CSP/SRI issues, so `npm test` stops at lint. Build-regenerated `site/js/data-snapshot.js` was restored; D-14 remains open. | OpenCode, on behalf of the frontend owner |
 
 ---
 

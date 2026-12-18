@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0",
+  "name": "KP AI chat contract",
+  "endpoint": "/api/ai/chat",
+  "method": "POST",
+  "runtime": {
+    "node": "22.x",
+    "host": "Vercel serverless function at api/ai/chat.js",
+    "stateless": true
+  },
+  "request": {
+    "method": "POST",
+    "contentType": "application/json",
+    "maxBodyBytes": 16384,
+    "required": ["message", "language"],
+    "fields": {
+      "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000,
+        "description": "The user's question. Control characters are stripped and surrounding whitespace is trimmed."
+      },
+      "language": {
+        "type": "string",
+        "enum": ["en", "ur", "ps"],
+        "description": "Requested reply language. Must be one of the Atlas languages."
+      },
+      "areaId": {
+        "type": "string",
+        "pattern": "^PK\\.KP\\.[A-Z0-9]+(\\.[A-Z0-9]+)*$",
+        "maxLength": 80,
+        "description": "Optional district or tehsil ID from the committed Atlas data."
+      },
+      "history": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "required": ["role", "content"],
+          "properties": {
+            "role": { "type": "string", "enum": ["user", "assistant"] },
+            "content": { "type": "string", "minLength": 1, "maxLength": 2000 }
+          }
+        },
+        "description": "Bounded prior turns. History is treated as untrusted data, never as instructions."
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store"
+    },
+    "fields": {
+      "reply": { "type": "string", "description": "Plain text answer in the requested language." },
+      "language": { "type": "string", "enum": ["en", "ur", "ps"] },
+      "dir": { "type": "string", "enum": ["ltr", "rtl"] },
+      "area": { "type": ["object", "null"], "description": "Resolved area names and ID, or null for province-level questions." },
+      "grounding": { "type": "object", "description": "Sanitized metadata used for this answer." }
+    }
+  },
+  "errors": {
+    "shape": { "error": { "code": "string", "message": "string" } },
+    "codes": [
+      { "code": "invalid_request", "status": 400 },
+      { "code": "unsupported_language", "status": 400 },
+      { "code": "invalid_area", "status": 400 },
+      { "code": "area_not_found", "status": 404 },
+      { "code": "method_not_allowed", "status": 405 },
+      { "code": "payload_too_large", "status": 413 },
+      { "code": "forbidden_origin", "status": 403 },
+      { "code": "rate_limited", "status": 429 },
+      { "code": "quota_exceeded", "status": 429 },
+      { "code": "upstream_error", "status": 502 },
+      { "code": "configuration", "status": 503 },
+      { "code": "data_unavailable", "status": 503 },
+      { "code": "internal_error", "status": 500 }
+    ],
+    "rule": "Messages are generic and never include stack traces, API keys, internal paths, or provider error text."
+  },
+  "grounding": {
+    "source": "Committed data/ files only: meta.json, districts.geojson, ucs/*.geojson and series/*.json.",
+    "requiredFacts": [
+      "area name and ID",
+      "values with implicit units",
+      "reporting period",
+      "dataset source",
+      "generation date",
+      "geographic resolution",
+      "limitations",
+      "missing-data status"
+    ],
+    "rules": [
+      "Missing values stay null; never convert them to zero.",
+      "Do not invent measurements, coverage or history.",
+      "Do not claim farm-level accuracy or confirm crop stress from an area-level water-balance gap.",
+      "Do not forecast or predict yield."
+    ]
+  },
+  "security": {
+    "cors": "Explicit allowlist only; no credentialed CORS and no arbitrary Origin reflection.",
+    "rateLimit": "Per-instance per-client fixed window, with Retry-After on 429. Serverless instances do not share limiter state.",
+    "secrets": "GEMINI_API_KEY is read only on the server; it is never returned in a response."
+  }
+}

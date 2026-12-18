@@ -10,6 +10,9 @@ Atlas.config = {
   bases: ['data/', '../data/'],
   stringsUrl: 'strings.json',
   snapshotUrl: 'js/data-snapshot.js',
+  // Same endpoint as api/ai/contract.json. GitHub Pages has no function here,
+  // so the assistant shows its explicit unavailable state on that host.
+  aiEndpoint: '/api/ai/chat',
   plotlyUrl: 'https://cdn.plot.ly/plotly-basic-2.35.2.min.js',
   plotlyIntegrity: 'sha384-wQ3lfCxuvLfhHGiSdHF5+e3NZ1zNwEMd8/nII+K7VKChF9llO/OwOcn/aVRkB7az',
 

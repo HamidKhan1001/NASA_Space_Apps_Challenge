@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "_site",
+  "functions": {
+    "api/ai/chat.js": {
+      "includeFiles": "{api/ai/*.js,data/meta.json,data/districts.geojson,data/ucs/*.geojson,data/series/*.json}"
+    }
+  }
+}

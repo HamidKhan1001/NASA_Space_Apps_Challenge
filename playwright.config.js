@@ -8,7 +8,7 @@ export default defineConfig({
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: 'http://127.0.0.1:4317', trace: 'retain-on-failure' },
   webServer: {
-    command: 'sh scripts/build-site.sh && node scripts/static-server.mjs _site 4317',
+    command: 'npm run build && node scripts/static-server.mjs _site 4317',
     url: 'http://127.0.0.1:4317/index.html',
     reuseExistingServer: false,
     timeout: 120_000
