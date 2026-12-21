@@ -28,44 +28,44 @@
   {
    "start": "2026-11-01",
    "end": "2026-11-10",
-   "et_mm": 27.0,
+   "et_mm": 25.9,
    "rain_mm": 0.2,
-   "deficit_mm": 26.8,
+   "deficit_mm": 25.7,
    "status": "nodata",
-   "pct": 52,
+   "pct": 48,
    "normal_mm": 26.7,
    "baseline_years": 25
   },
   {
    "start": "2026-11-11",
    "end": "2026-11-20",
-   "et_mm": 23.8,
-   "rain_mm": 7.6,
-   "deficit_mm": 16.2,
+   "et_mm": 20.4,
+   "rain_mm": 25.9,
+   "deficit_mm": -5.5,
    "status": "nodata",
-   "pct": 40,
+   "pct": 12,
    "normal_mm": 22.1,
    "baseline_years": 25
   },
   {
    "start": "2026-11-21",
    "end": "2026-11-30",
-   "et_mm": 21.8,
+   "et_mm": 20.5,
    "rain_mm": 0.0,
-   "deficit_mm": 21.8,
+   "deficit_mm": 20.5,
    "status": "nodata",
-   "pct": 72,
+   "pct": 56,
    "normal_mm": 19.1,
    "baseline_years": 25
   },
   {
    "start": "2026-12-01",
    "end": "2026-12-10",
-   "et_mm": 14.3,
+   "et_mm": 14.9,
    "rain_mm": 20.6,
-   "deficit_mm": -6.3,
+   "deficit_mm": -5.7,
    "status": "nodata",
-   "pct": 8,
+   "pct": 12,
    "normal_mm": 18.0,
    "baseline_years": 25
   }
@@ -83,5 +83,5 @@
   "rain": "NASA POWER daily bias-corrected precipitation (PRECTOTCORR, MERRA-2)",
   "cropland": "ESA WorldCover 2021 v200, class 40 cropland, 10 m"
  },
- "generated_at": "2026-12-14T18:05:29Z"
+ "generated_at": "2026-12-21T09:51:07Z"
 }
