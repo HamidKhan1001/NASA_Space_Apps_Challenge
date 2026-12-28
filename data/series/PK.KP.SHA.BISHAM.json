@@ -4,17 +4,6 @@
  "district_id": "PK.KP.SHA",
  "dekads": [
   {
-   "start": "2026-10-11",
-   "end": "2026-10-20",
-   "et_mm": 20.5,
-   "rain_mm": 21.8,
-   "deficit_mm": -1.3,
-   "status": "green",
-   "pct": 8,
-   "normal_mm": 13.4,
-   "baseline_years": 25
-  },
-  {
    "start": "2026-10-21",
    "end": "2026-10-31",
    "et_mm": 22.6,
@@ -68,6 +57,17 @@
    "pct": 0,
    "normal_mm": 8.3,
    "baseline_years": 25
+  },
+  {
+   "start": "2026-12-11",
+   "end": "2026-12-20",
+   "et_mm": 4.5,
+   "rain_mm": 73.0,
+   "deficit_mm": -68.5,
+   "status": "green",
+   "pct": 0,
+   "normal_mm": 5.8,
+   "baseline_years": 25
   }
  ],
  "hectares": {
@@ -83,5 +83,5 @@
   "rain": "NASA POWER daily bias-corrected precipitation (PRECTOTCORR, MERRA-2)",
   "cropland": "ESA WorldCover 2021 v200, class 40 cropland, 10 m"
  },
- "generated_at": "2026-12-21T09:51:07Z"
+ "generated_at": "2026-12-28T10:30:48Z"
 }

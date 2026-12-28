@@ -3,17 +3,6 @@
  "name_en": "Kohat",
  "dekads": [
   {
-   "start": "2026-10-11",
-   "end": "2026-10-20",
-   "et_mm": 29.2,
-   "rain_mm": 28.3,
-   "deficit_mm": 0.9,
-   "status": "amber",
-   "pct": 4,
-   "normal_mm": 33.4,
-   "baseline_years": 25
-  },
-  {
    "start": "2026-10-21",
    "end": "2026-10-31",
    "et_mm": 32.0,
@@ -67,6 +56,17 @@
    "pct": 4,
    "normal_mm": 21.8,
    "baseline_years": 25
+  },
+  {
+   "start": "2026-12-11",
+   "end": "2026-12-20",
+   "et_mm": 16.2,
+   "rain_mm": 2.5,
+   "deficit_mm": 13.7,
+   "status": "amber",
+   "pct": 28,
+   "normal_mm": 17.8,
+   "baseline_years": 25
   }
  ],
  "hectares": {
@@ -82,5 +82,5 @@
   "rain": "NASA POWER daily bias-corrected precipitation (PRECTOTCORR, MERRA-2)",
   "cropland": "ESA WorldCover 2021 v200, class 40 cropland, 10 m"
  },
- "generated_at": "2026-12-21T09:51:07Z"
+ "generated_at": "2026-12-28T10:30:48Z"
 }
